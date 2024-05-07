@@ -18,3 +18,12 @@ console.log('test2',test2,'Тип данных:',typeof test2);
 
 let test3
 console.log('test3',test3,'Тип данных:',typeof test3);
+
+let text = '  я СтуденТ КуРса FronteNd рoзрoботкэ     '
+console.log('text',text)
+console.log('text',text.trim().length);
+
+let text2 = text.replace('рoзрoботкэ','разработчик')
+console.log('text2',text2)
+
+console.log(text2.toLowerCase());

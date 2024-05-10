@@ -27,3 +27,40 @@ let text2 = text.replace('рoзрoботкэ','разработчик')
 console.log('text2',text2)
 
 console.log(text2.toLowerCase());
+
+let oneNumber = prompt("Введите число");
+let operator = prompt("Введите оператор");
+let twoNumber = prompt("Введите второе число");
+
+funcMap = new Map();
+funcMap.set("+", add);
+funcMap.set("-", decrease);
+funcMap.set("*", multiply);
+funcMap.set("/", divide);
+
+function add(x, y) {
+  return x + y;
+}
+
+function decrease(x, y) {
+  return x - y;
+}
+
+function divide(x, y) {
+  console.assert(y !== 0, "Пытались поделить на 0");
+  return x / y;
+}
+
+function multiply(x, y) {
+  return x * y;
+}
+
+function calculate(oneNumber, twoNumber, operator) {
+  if (!funcMap.has(operator)) alert("Неизвестный выражение");
+  let func = funcMap.get(operator);
+  return func(oneNumber, twoNumber);
+}
+
+let result = calculate(oneNumber, twoNumber, operator);
+
+alert("Результат: " + result);

@@ -1,66 +1,25 @@
-let bigNum = 24000000000000000000000000n
-console.log('bigNum',bigNum,'Тип данных:',typeof bigNum);
+let money = parseFloat(prompt("Ваш основной доход за месяц?"));
 
-let num = 2500
-console.log('num',num,'Тип данных:',typeof num);
+let totalAmount = null;
+let additionalIncome = null;
 
-let stroka ='Добрый день'
-console.log('stroka',stroka,'Тип данных:',typeof stroka);
+let isIncome = confirm("Есть ли у вас дополнительный доход?");
 
-let ishow = true
-console.log('ishow',ishow,'Тип данных:',typeof ishow);
-
-let test = 25 < 10
-console.log('test:',test);
-
-let test2 = null
-console.log('test2',test2,'Тип данных:',typeof test2);
-
-let test3
-console.log('test3',test3,'Тип данных:',typeof test3);
-
-let text = '  я СтуденТ КуРса FronteNd рoзрoботкэ     '
-console.log('text',text)
-console.log('text',text.trim().length);
-
-let text2 = text.replace('рoзрoботкэ','разработчик')
-console.log('text2',text2)
-
-console.log(text2.toLowerCase());
-
-let oneNumber = prompt("Введите число");
-let operator = prompt("Введите оператор");
-let twoNumber = prompt("Введите второе число");
-
-funcMap = new Map();
-funcMap.set("+", add);
-funcMap.set("-", decrease);
-funcMap.set("*", multiply);
-funcMap.set("/", divide);
-
-function add(x, y) {
-  return x + y;
+if (isIncome) {
+    additionalIncome = parseFloat(prompt("Какая сумма дополнительного дохода?"));
+    totalAmount = money + additionalIncome;
+} else {
+    totalAmount = money;
 }
 
-function decrease(x, y) {
-  return x - y;
+if (totalAmount > 120000) {
+    alert("У вас высокий уровень дохода");
+} else if (totalAmount > 40000 && totalAmount <= 120000) {
+    alert("У вас средний уровень дохода");
+} else if (totalAmount <= 40000 && totalAmount > 0) {
+    alert("К сожалению, у вас уровень дохода ниже среднего");
+} else if (totalAmount < 0) {
+    alert("Что-то пошло не так");
+} else {
+    alert("Не удалось определить уровень дохода");
 }
-
-function divide(x, y) {
-  console.assert(y !== 0, "Пытались поделить на 0");
-  return x / y;
-}
-
-function multiply(x, y) {
-  return x * y;
-}
-
-function calculate(oneNumber, twoNumber, operator) {
-  if (!funcMap.has(operator)) alert("Неизвестный выражение");
-  let func = funcMap.get(operator);
-  return func(oneNumber, twoNumber);
-}
-
-let result = calculate(oneNumber, twoNumber, operator);
-
-alert("Результат: " + result);

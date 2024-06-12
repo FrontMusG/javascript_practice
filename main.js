@@ -1,4 +1,14 @@
 let money = parseFloat(prompt("Ваш основной доход за месяц?"));
+ if (isNaN(money)) { 
+    alert("Введите цифры"); 
+}
+ else { 
+    // код для обработки числового значения 
+}
+
+do {
+    money = prompt('Ввод пустой строки запрещается',"");}
+    while(!money);
 
 let totalAmount = null;
 let additionalIncome = null;
@@ -11,6 +21,9 @@ if (isIncome) {
 } else {
     totalAmount = money;
 }
+do {
+    isIncome = prompt('Ввод пустой строки запрещается',"");}
+    while(!isIncome);
 
 if (totalAmount > 120000) {
     alert("У вас высокий уровень дохода");

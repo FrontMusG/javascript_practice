@@ -1,38 +1,136 @@
-let money = parseFloat(prompt("Ваш основной доход за месяц?"));
- if (isNaN(money)) { 
-    alert("Введите цифры"); 
-}
- else { 
-    // код для обработки числового значения 
-}
+let products = [
+    {
+    type: 'fruits',
+    name: 'Banana',
+    price: 200
+    },
+    {
+    type: 'technic',
+    name: 'TV',
+    price: 7990,
+    sale: 50
+    },
+    {
+    type: 'technic',
+    name: 'headphones',
+    price: 1590,
+    sale: 0
+    },
+    {
+    type: 'fruits',
+    name: 'Apple',
+    price: 340
+    },
+    {
+    type: 'fruits',
+    name: 'Orange',
+    price: 457
+    },
+    {
+    type: 'technic',
+    name: 'Screen',
+    price: 5990,
+    sale: 10
+    },
+    {
+    type: 'fruits',
+    name: 'Melon',
+    price: 330
+    },
+    {
+    type: 'fruits',
+    name: 'Peach',
+    price: 700
+    },
+    {
+    type: 'technic',
+    name: 'telephone',
+    price: 15990,
+    sale: 0
+    },
+    {
+    type: 'technic',
+    name: 'tablet',
+    price: 10990,
+    sale: 0
+    }
+]
+let fruits = [
+    {
+    type: 'fruits',
+    name: 'Melon',
+    price: 330
+    },
+    {
+    type: 'fruits',
+    name: 'Peach',
+    price: 700
+    },
+    {
+    type: 'fruits',
+    name: 'Apple',
+    price: 340
+    },
+    {
+    type: 'fruits',
+    name: 'Orange',
+    price: 457
+    },
+    {
+    type: 'fruits',
+    name: 'Banana',
+    price: 200
+    },
+]
+let sum = 0;
 
-do {
-    money = prompt('Ввод пустой строки запрещается',"");}
-    while(!money);
+fruits.forEach(element => {
+  sum += element.price;
+});
 
-let totalAmount = null;
-let additionalIncome = null;
+console.log(sum);
+let technic = [
+    {
+    type: 'technic',
+    name: 'telephone',
+    price: 15990,
+    sale: 0
+    },
+    {
+    type: 'technic',
+    name: 'tablet',
+    price: 10990,
+    sale: 0
+    },
+    {
+    type: 'technic',
+    name: 'Screen',
+    price: 5990,
+    sale: 10
+    },
+    {
+    type: 'technic',
+    name: 'TV',
+    price: 7990,
+    sale: 50
+    },
+    {
+    type: 'technic',
+    name: 'headphones',
+    price: 1590,
+    sale: 0
+    },
+]
+let summa = 0;
 
-let isIncome = confirm("Есть ли у вас дополнительный доход?");
+technic.forEach(element => {
+  summa += element.price;
+});
 
-if (isIncome) {
-    additionalIncome = parseFloat(prompt("Какая сумма дополнительного дохода?"));
-    totalAmount = money + additionalIncome;
-} else {
-    totalAmount = money;
-}
-do {
-    isIncome = prompt('Ввод пустой строки запрещается',"");}
-    while(!isIncome);
+console.log(summa);
 
-if (totalAmount > 120000) {
-    alert("У вас высокий уровень дохода");
-} else if (totalAmount > 40000 && totalAmount <= 120000) {
-    alert("У вас средний уровень дохода");
-} else if (totalAmount <= 40000 && totalAmount > 0) {
-    alert("К сожалению, у вас уровень дохода ниже среднего");
-} else if (totalAmount < 0) {
-    alert("Что-то пошло не так");
-} else {
-    alert("Не удалось определить уровень дохода");
-}
+
+console.log('fruits',fruits);
+console.log('fruits',fruits[1].price);
+console.log('products',products);
+console.log('technic',technic);

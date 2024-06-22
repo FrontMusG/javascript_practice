@@ -1,32 +1,32 @@
+// ПОЛУЧИТЬ ВЕСЬ СПИСОК ПОЛЬЗОВАТЕЛЕЙ
+fetch('https://reqres.in/api/users?per_page=12')
+.then(response => response.json())
+.then(json => console.log(json))
 
-let products = [
-  { type: 'fruits', name: 'Banana', price: 200 },
-  { type: 'technic', name: 'TV', price: 7990, sale: 50 },
-  { type: 'technic', name: 'headphones', price: 1590, sale: 0 },
-  { type: 'fruits', name: 'Apple', price: 340 },
-  { type: 'fruits', name: 'Orange', price: 457 },
-  { type: 'technic', name: 'Screen', price: 5990, sale: 10 },
-  { type: 'fruits', name: 'Melon', price: 330 },
-  { type: 'fruits', name: 'Peach', price: 700 },
-  { type: 'technic', name: 'telephone', price: 15990, sale: 0 },
-  { type: 'technic', name: 'tablet', price: 10990, sale: 0 }
-];
+// ВЫВЕСТИ В КОНСОЛЬ ФАМИЛИИ ВСЕХ ПОЛЬЗОВАТЕЛЕЙ В ЦИКЛЕ
+fetch('https://reqres.in/api/users?per_page=12')
+.then(response => response.json())
+.then(json => {
+const users = json.data;
+for (let i = 0; i < users.length; i++) {
+console.log(users[i].last_name);
+}
+})
+.catch(error => console.error('Error:', error));
 
-function nameFunc(array, type) {
-  return array.filter(item => item.type === type);
+// ВЫВЕСТИ В КОНСОЛЬ ФАМИЛИИ которые начинаются на F
+fetch('https://reqres.in/api/users?per_page=12')
+.then(response => response.json())
+.then(json => {
+const users = json.data;
+const lastNamesF = [];
+
+for (let i = 0; i < users.length; i++) {
+if (users[i].last_name.charAt(0) === 'F') {
+lastNamesF.push(users[i].last_name);
+}
 }
 
-
-let fruits = nameFunc(products, 'fruits');
-let technic = nameFunc(products, 'technic');
-
-
-console.log('Fruits:', fruits);
-console.log('Technic:', technic);
-
-
-let sumFruits = fruits.reduce((sum, item) => sum + item.price, 0);
-let sumTechnic = technic.reduce((sum, item) => sum + item.price, 0);
-
-console.log('Sum of fruits prices:', sumFruits);
-console.log('Sum of technic prices:', sumTechnic);
+console.log(lastNamesF);
+})
+.catch(error => console.error('Error:', error));

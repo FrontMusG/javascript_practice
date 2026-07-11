@@ -1,25 +1,32 @@
-let money = parseFloat(prompt("Ваш основной доход за месяц?"));
+// ПОЛУЧИТЬ ВЕСЬ СПИСОК ПОЛЬЗОВАТЕЛЕЙ
+fetch('https://reqres.in/api/users?per_page=12')
+.then(response => response.json())
+.then(json => console.log(json))
 
-let totalAmount = null;
-let additionalIncome = null;
+// ВЫВЕСТИ В КОНСОЛЬ ФАМИЛИИ ВСЕХ ПОЛЬЗОВАТЕЛЕЙ В ЦИКЛЕ
+fetch('https://reqres.in/api/users?per_page=12')
+.then(response => response.json())
+.then(json => {
+const users = json.data;
+for (let i = 0; i < users.length; i++) {
+console.log(users[i].last_name);
+}
+})
+.catch(error => console.error('Error:', error));
 
-let isIncome = confirm("Есть ли у вас дополнительный доход?");
+// ВЫВЕСТИ В КОНСОЛЬ ФАМИЛИИ которые начинаются на F
+fetch('https://reqres.in/api/users?per_page=12')
+.then(response => response.json())
+.then(json => {
+const users = json.data;
+const lastNamesF = [];
 
-if (isIncome) {
-    additionalIncome = parseFloat(prompt("Какая сумма дополнительного дохода?"));
-    totalAmount = money + additionalIncome;
-} else {
-    totalAmount = money;
+for (let i = 0; i < users.length; i++) {
+if (users[i].last_name.charAt(0) === 'F') {
+lastNamesF.push(users[i].last_name);
+}
 }
 
-if (totalAmount > 120000) {
-    alert("У вас высокий уровень дохода");
-} else if (totalAmount > 40000 && totalAmount <= 120000) {
-    alert("У вас средний уровень дохода");
-} else if (totalAmount <= 40000 && totalAmount > 0) {
-    alert("К сожалению, у вас уровень дохода ниже среднего");
-} else if (totalAmount < 0) {
-    alert("Что-то пошло не так");
-} else {
-    alert("Не удалось определить уровень дохода");
-}
+console.log(lastNamesF);
+})
+.catch(error => console.error('Error:', error));
